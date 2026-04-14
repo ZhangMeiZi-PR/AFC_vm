@@ -6,7 +6,7 @@ from watchdog.events import LoggingEventHandler
 import bundle.package 
 
 logging.basicConfig(
-    level=logging.INFO,
+    level=logging.DEBUG,
     filename=r'Test.log',
     filemode='a',
     format='%(asctime)s - %(levelname)s - %(message)s',
@@ -29,24 +29,21 @@ if __name__ == "__main__":
             path = sys.argv[1]
         else:
             sys.exit('You must enter target file path!')
+    
     except FileNotFoundError as e:
         print(f'Python looked for {e.filename} but not found!') 
+    
     else:
         ensure = input(f'Please ensure your path is {path}, enter Y/Q to continue:')
         if ensure.lower() == 'y' : 
             pass
         elif ensure.lower() == 'q':
             sys.exit('Exiting program....')            
-
-
-
     
-        
     # Folder_target = input("What would you like to clean? Please enter the target Folder Path!('C:...')")
   
     os.chdir(path)
     
-  
     files = os.listdir()
     
     bundle.package.default_template()
@@ -56,4 +53,4 @@ if __name__ == "__main__":
     logger.info('OVER')
     print("Successfully Cleaned!!")
     
-   
+    
