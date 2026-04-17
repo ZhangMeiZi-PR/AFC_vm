@@ -1,9 +1,9 @@
 import os
-
+import shutil
+__package__ = 'utils'
 def CreateFolderifNotExist(folder):
     if not os.path.exists(folder):
         os.makedirs(folder)
-
 
 def CreateFileifNotExist(file):
     with open(file, 'a') as f:
@@ -12,8 +12,9 @@ def CreateFileifNotExist(file):
 
 def MoveFileIntoFolder(Folder, subfolder, files):
     for file in files:
-        print(f"DRY Run: Moving'{file}' --> '{Folder}'")
-        os.replace(file,f'{Folder}/{subfolder}/{file}')
+        filename_only = os.path.basename(file)
+        print(f"DRY Run: Moving'{file}' --> '{Folder}/{subfolder}/{filename_only}'")
+        shutil.move(file,f'{Folder}/{subfolder}/{filename_only}')
 
 
 class default_template:
@@ -28,7 +29,7 @@ class default_template:
 class group_file_by_Ext:
     def __init__(self,files):
         self.files = files
-
+    
     def group_move(self):
          ImageExt = [".png", ".jpg", ".jpeg"]
          DocExt = [".docx", ".doc", ".pdf"]
@@ -54,5 +55,5 @@ class group_file_by_Ext:
 
          MoveFileIntoFolder('Material', 'image' , Image)
          MoveFileIntoFolder('Material', 'audio' , Audio)
-         MoveFileIntoFolder('Material', 'text' , Image)
+         MoveFileIntoFolder('Material', 'text' , Docs)
          MoveFileIntoFolder('Material', 'video' , Video)
