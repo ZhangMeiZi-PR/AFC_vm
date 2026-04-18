@@ -9,7 +9,14 @@ class app_gui:
         browser_path = self.etr1.get()
         target_path = self.etr2.get()
         return browser_path, target_path
-  
+    def start_engine(self):
+            browser_path, target_path = self.get_enter()
+            if len(browser_path) <= 1 or len(target_path) <= 1:
+                self.lbl4 = CTkLabel(master=self.app, width=50, height=20, text=f"Can't be null!")
+            else:
+                self.lbl4 = CTkLabel(master=self.app, width=50, height=20, text=f"Activating observer.... ")
+                self.lbl4.place(x=370, y=100, anchor='w')
+            return browser_path, target_path 
     def input_layout(self):
         self.app = CTk()
         self.app.title('AFC_vm')
@@ -17,23 +24,23 @@ class app_gui:
         self.app.grid_columnconfigure(0, weight=1)
         self.app.iconbitmap(self.path)
 
-        self.btn = CTkButton(master=self.app, text='Enter', corner_radius=32)
-        self.btn.place(x=300, y=220, anchor='center')
+        self.btn = CTkButton(master=self.app, text='Enter', corner_radius=32, command=self.start_engine)
+        self.btn.place(x=200, y=250, anchor='center')
 
         self.etr1 = CTkEntry(master=self.app, width=300, height=30, placeholder_text=" Enter your 'Browser download path' ")
-        self.etr1.place(x=300, y=120, anchor='center')
+        self.etr1.place(x=50, y=120, anchor='w')
         
         self.etr2 = CTkEntry(master=self.app, width=300, height=30, placeholder_text=" Enter your 'Target path' ")
-        self.etr2.place(x=300, y=170, anchor='center')
+        self.etr2.place(x=50, y=200, anchor='w')
 
         self.lbl1 = CTkLabel(master=self.app, text='Welcome to AFM_vm', font=('Arial Black',17) )
-        self.lbl1.place(x=300, y=70, anchor='center')
+        self.lbl1.place(x=300, y=60, anchor='center')
 
         self.lbl2 = CTkLabel(master=self.app, text='From:', font=('Arial',17) )
-        self.lbl2.place(x=120, y=120, anchor='center')
+        self.lbl2.place(x=50, y=85, anchor='w')
 
         self.lbl3 =  CTkLabel(master=self.app, text='To:', font=('Arial',17) )
-        self.lbl3.place(x=130, y=170, anchor='center')
+        self.lbl3.place(x=50, y=165, anchor='w')
 
         self.app.mainloop()
 
@@ -42,6 +49,4 @@ class app_gui:
 
 
 
-app_run = app_gui(app='app')
-strart_app = app_run.input_layout()
 
