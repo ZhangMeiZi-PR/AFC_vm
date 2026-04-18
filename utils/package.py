@@ -1,20 +1,22 @@
+__package__ = 'utils'
 import os
 import shutil
-__package__ = 'utils'
+import time
 def CreateFolderifNotExist(folder):
     if not os.path.exists(folder):
         os.makedirs(folder)
 
-def CreateFileifNotExist(file):
-    with open(file, 'a') as f:
-        pass
 
-
-def MoveFileIntoFolder(Folder, subfolder, files):
+def MoveFileIntoFolder(Folder, subfolder, files, update_text=None):
     for file in files:
         filename_only = os.path.basename(file)
-        print(f"DRY Run: Moving'{file}' --> '{Folder}/{subfolder}/{filename_only}'")
+        if update_text:
+            message = f"Moving'\n--> \n'./{Folder}/\n{subfolder}/\n{filename_only}'"
+            update_text(message)
         shutil.move(file,f'{Folder}/{subfolder}/{filename_only}')
+        time.sleep(2)
+        message = f"Done!\n--> \n'./{Folder}/\n{subfolder}/\n{filename_only}"
+        update_text(message)
 
 
 class default_template:
@@ -27,9 +29,10 @@ class default_template:
         CreateFolderifNotExist('Draft')
 
 class group_file_by_Ext:
-    def __init__(self,files):
+    def __init__(self, files, update_text=None):
         self.files = files
-    
+        self.update_label4 = update_text
+
     def group_move(self):
          ImageExt = [".png", ".jpg", ".jpeg"]
          DocExt = [".docx", ".doc", ".pdf"]
@@ -53,7 +56,7 @@ class group_file_by_Ext:
              if os.path.splitext(file)[1].lower() in VideoExt:
                  Video.append(file)
 
-         MoveFileIntoFolder('Material', 'image' , Image)
-         MoveFileIntoFolder('Material', 'audio' , Audio)
-         MoveFileIntoFolder('Material', 'text' , Docs)
-         MoveFileIntoFolder('Material', 'video' , Video)
+         MoveFileIntoFolder('Material', 'image' , Image, self.update_label4)
+         MoveFileIntoFolder('Material', 'audio' , Audio, self.update_label4)
+         MoveFileIntoFolder('Material', 'text' , Docs, self.update_label4)
+         MoveFileIntoFolder('Material', 'video' , Video, self.update_label4)
