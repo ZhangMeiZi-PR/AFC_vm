@@ -14,7 +14,6 @@ def MoveFileIntoFolder(Folder, subfolder, files, update_text=None):
             message = f"Moving'\n--> \n'./{Folder}/\n{subfolder}/\n{filename_only}'"
             update_text(message)
         shutil.move(file,f'{Folder}/{subfolder}/{filename_only}')
-        time.sleep(2)
         message = f"Done!\n--> \n'./{Folder}/\n{subfolder}/\n{filename_only}"
         update_text(message)
 
@@ -26,6 +25,7 @@ class default_template:
         CreateFolderifNotExist('Material/audio')
         CreateFolderifNotExist('Material/text')
         CreateFolderifNotExist('Material/video')
+        CreateFolderifNotExist('Material/other')
         CreateFolderifNotExist('Draft')
 
 class group_file_by_Ext:
@@ -34,29 +34,28 @@ class group_file_by_Ext:
         self.update_label4 = update_text
 
     def group_move(self):
-         ImageExt = [".png", ".jpg", ".jpeg"]
-         DocExt = [".docx", ".doc", ".pdf"]
-         VideoExt = [".mp4"]
-         AudioExt = ['.mp3']
-
-         Image = []
-         for file in self.files:
-             if os.path.splitext(file)[1].lower() in ImageExt:
-                 Image.append(file)
-         Docs = []
-         for file in self.files:
-             if os.path.splitext(file)[1].lower() in DocExt:
-                 Docs.append(file)
-         Audio = []
-         for file in self.files:
-             if os.path.splitext(file)[1].lower() in AudioExt:
-                 Audio.append(file)
-         Video = []
-         for file in self.files:
-             if os.path.splitext(file)[1].lower() in VideoExt:
-                 Video.append(file)
-
-         MoveFileIntoFolder('Material', 'image' , Image, self.update_label4)
-         MoveFileIntoFolder('Material', 'audio' , Audio, self.update_label4)
-         MoveFileIntoFolder('Material', 'text' , Docs, self.update_label4)
-         MoveFileIntoFolder('Material', 'video' , Video, self.update_label4)
+        ImageExt = [".png", ".jpg", ".jpeg"]
+        DocExt = [".docx", ".doc", ".pdf"]
+        VideoExt = [".mp4"]
+        AudioExt = ['.mp3']
+        Image = []
+        Audio = []
+        Docs = []
+        Video = []
+        Other = []
+        for file in self.files:
+            if os.path.splitext(file)[1].lower() in ImageExt:
+                Image.append(file)
+            elif os.path.splitext(file)[1].lower() in DocExt:
+                Docs.append(file)
+            elif os.path.splitext(file)[1].lower() in AudioExt:
+                Audio.append(file)
+            elif os.path.splitext(file)[1].lower() in VideoExt:
+                Video.append(file)
+            else:
+                Other.append(file)
+        MoveFileIntoFolder('Material', 'image' , Image, self.update_label4)
+        MoveFileIntoFolder('Material', 'audio' , Audio, self.update_label4)
+        MoveFileIntoFolder('Material', 'text' , Docs, self.update_label4)
+        MoveFileIntoFolder('Material', 'video' , Video, self.update_label4)
+        MoveFileIntoFolder('Material', 'other' , Other, self.update_label4)

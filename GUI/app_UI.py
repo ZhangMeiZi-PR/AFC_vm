@@ -10,11 +10,15 @@ class app_gui:
         self.app = app
         base_dir = os.path.dirname(__file__)
         self.path = os.path.join(base_dir, 'icon.ico')
+    def exit_sys(self):
+        self.app.destroy()
+        os._exit(0)
     def get_enter(self):
         browser_path = self.etr1.get()
         target_path = self.etr2.get()
         return browser_path, target_path
     def start_engine(self):
+        
         browser_path, target_path = self.get_enter()
         if len(browser_path) <= 1 or len(target_path) <= 1:
             self.lbl4.configure(text=f"Can't be Null! chun huo.", text_color='red')
@@ -37,7 +41,9 @@ class app_gui:
         time.sleep(1)
         self.lbl4.configure(text='Waiting for files ....', text_color="#FF9A03")
         my_observer.run()        
-        
+    def save_label_text(self):
+        self.app.destroy()
+        os._exit(0)
         
     def input_layout(self):
         self.app = CTk()
@@ -45,6 +51,7 @@ class app_gui:
         self.app.geometry('600x300')
         self.app.grid_columnconfigure(0, weight=1)
         self.app.iconbitmap(self.path)
+        
 
         self.btn = CTkButton(master=self.app, text='Enter', corner_radius=32, command=self.start_engine)
         self.btn.place(x=200, y=250, anchor='center')
@@ -66,7 +73,8 @@ class app_gui:
 
         self.lbl4 = CTkLabel(master=self.app, width=50, height=20, text='', justify='left')
         self.lbl4.place(x=370, y=150, anchor='w')
-
+        
+        self.app.protocol('WM_DELETE_WINDOW', self.save_label_text)
         self.app.mainloop()
 
         

@@ -1,5 +1,5 @@
 __package__ = 'config'
-
+import os
 import logging
 from pathlib import Path
 class log_manager: 
@@ -11,6 +11,8 @@ class log_manager:
     
     def get_logger(self):  
         logger = logging.getLogger(__name__)
+        if not os.path.exists(self.log_folder):
+            os.makedirs(self.log_folder)
         handler = logging.FileHandler(str(self.logger_file),'a')
         formatter = logging.Formatter('%(asctime)s - %(name)s - %(levelname)s - %(message)s')
         logger.addHandler(handler)

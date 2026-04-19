@@ -1,8 +1,6 @@
 __package__ = 'core'
-from utils import package
 from config import get_config_log
 from GUI.app_UI import app_gui 
-import os
 def main():
     logger = get_config_log()
     logger.info('BIBIBIBI~~ Welcome to AFC_vm!!')
